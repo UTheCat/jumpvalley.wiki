@@ -1,0 +1,30 @@
+Levels will be packaged into Godot .pck files. They can be compressed so that they can be moved around the filesystem or the internet faster.
+
+Levels are built with Godot nodes. The level itself is a root node, and this root node will contain child nodes that correspond to different components of the level. They include:
+
+- Interactives
+- Music
+- Static Geometry
+
+# Interactives
+
+Node name: Interactives
+
+This node contains nodes that will change state. Typically, the change in state occurs when the player interacts with the node in some way, such as touching or moving a 3D object.
+
+<small>Note to self: Possibly make it so that certain parts of levels can be dynamically loaded here. This is useful as only loading the part of the level we currently need is a useful memory optimization.</small>
+
+# Music
+
+Node name: Music
+
+This node contains the directory paths of the level's music. It's organized into two sub-nodes that are direct children of the "Music" node:
+
+- Primary Music (Node name: PrimaryMusic): The music that will be played when the player isn't in a music zone. This node can be omitted, and if that's the case, the primary lobby music will be used as the primary music instead.
+- Music Zones (Node name: MusicZones): The music that's organized into music zones, specified regions that will each play their own music when the player is in the corresponding region.
+
+# Static Geometry
+
+Node name: Static
+
+This node is a great place to put 3D-nodes that won't change state and will always be present while the level is running.
