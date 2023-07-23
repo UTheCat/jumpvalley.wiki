@@ -10,7 +10,7 @@ Levels are built with Godot nodes. The level itself is a root node, and this roo
 
 Node name: Interactives
 
-This node contains nodes that will change state. Typically, the change in state occurs when the player interacts with the node in some way, such as touching or moving a 3D object.
+This node contains nodes that can change state. Typically, the change in state occurs when the player interacts with the node in some way, such as touching or moving a 3D object.
 
 <small>Note to self: Possibly make it so that certain parts of levels can be dynamically loaded here. This is useful as only loading the part of the level we currently need is a useful memory optimization.</small>
 
@@ -27,4 +27,4 @@ This node contains the directory paths of the level's music. It's organized into
 
 Node name: Static
 
-This node is a great place to put nodes that will always be present in the scene tree while the level is running.
+This node is a great place to put nodes that will always be present in the scene tree while the level is running. If a node won't change state while the level is running, this node is also a good place to put it.
