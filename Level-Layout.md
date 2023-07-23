@@ -27,4 +27,4 @@ This node contains the directory paths of the level's music. It's organized into
 
 Node name: Static
 
-This node is a great place to put 3D-nodes that won't change state and will always be present while the level is running.
+This node is a great place to put nodes that will always be present in the scene tree while the level is running.
