@@ -1,4 +1,5 @@
 Levels will be packaged into Godot .pck files. They can be compressed so that they can be moved around the filesystem or the internet faster.
+
 <small>Note to self: Look into export presets for optimal ways to do this, and in particular, the "export selected scenes and dependencies" option under Export Mode in Resources.</small>
 
 Levels are built with Godot nodes. The level itself is a root node, and this root node will contain child nodes that correspond to different components of the level. They include:
