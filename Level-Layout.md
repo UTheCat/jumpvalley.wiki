@@ -6,7 +6,7 @@ Levels are built with Godot nodes. The level itself is a root node, and this roo
 
 - Interactives
 - Music
-- Static Geometry
+- Static Objects
 
 # Interactives
 
@@ -25,8 +25,8 @@ This node contains the directory paths of the level's music. It's organized into
 - Primary Music (Node name: PrimaryMusic): The music that will be played when the player isn't in a music zone. This node can be omitted, and if that's the case, the primary lobby music will be used as the primary music instead.
 - Music Zones (Node name: MusicZones): The music that's organized into music zones, specified regions that will each play their own music when the player is in the corresponding region.
 
-# Static Geometry
+# Static Objects
 
-Node name: Static
+Node name: StaticObjects
 
 This node is a great place to put nodes that will always be present in the scene tree while the level is running. If a node won't change state while the level is running, this node is also a good place to put it.
