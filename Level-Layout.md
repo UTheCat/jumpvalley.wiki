@@ -1,4 +1,4 @@
-Levels will be packaged into Godot .pck files. They can be compressed so that they can be moved around the filesystem or the internet faster.
+Levels will be packaged into Godot .tscn files. They can be compressed so that they can be moved around the filesystem or the internet faster.
 
 *Note to self: Look into export presets for optimal ways to do this, and in particular, the "export selected scenes and dependencies" option under Export Mode in Resources.*
 
@@ -14,7 +14,7 @@ Node name: Interactives
 
 This node contains nodes that can change state. Typically, the change in state occurs when the player interacts with the node in some way, such as touching or moving a 3D object.
 
-*Note to self: Possibly make it so that certain parts of levels can be dynamically loaded here. This is useful as only loading the part of the level we currently need is a useful memory optimization. Perhaps have each part of a level be a "sub-level" that acts like a normal level, but as a component of the level that the player is actually playing.*
+*Note to self: Possibly make it so that certain parts of levels can be dynamically loaded here. This is useful as only loading the part of the level we currently need is a useful memory optimization. Perhaps have each part of a level be a "sub-level" that acts like a normal level, but as a component of the level that the player is actually playing. Maybe Levels can be an Interactive type as well.*
 
 # Music
 
