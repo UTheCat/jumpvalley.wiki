@@ -1,4 +1,6 @@
-Levels will be packaged into Godot .tscn files. They can be compressed so that they can be moved around the filesystem or the internet faster.
+Levels will be packaged into Godot .scn or .tscn files. They can be compressed so that they can be moved around the filesystem or the internet faster.
+
+In case a user wants to package the contents of a level (other than its info file) into a Godot package (PCK file), they may do so, and Jumpvalley will try to load it if the name of the Godot package is specified in the info file.
 
 *Note to self: Look into export presets for optimal ways to do this, and in particular, the "export selected scenes and dependencies" option under Export Mode in Resources.*
 
