@@ -9,7 +9,7 @@ Levels are built with Godot nodes. The level itself is a root node, and this roo
 - Interactives
 - Music
 - Static Objects
-- Spawn
+- Start Point
 
 # Interactives
 
