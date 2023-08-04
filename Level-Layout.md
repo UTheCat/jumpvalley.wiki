@@ -9,6 +9,7 @@ Levels are built with Godot nodes. The level itself is a root node, and this roo
 - Interactives
 - Music
 - Static Objects
+- Spawn
 
 # Interactives
 
@@ -32,3 +33,15 @@ This node contains the directory paths of the level's music. It's organized into
 Node name: StaticObjects
 
 This node is a great place to put nodes that will always be present in the scene tree while the level is running. If a node won't change state while the level is running, this node is also a good place to put it.
+
+# Spawn
+
+Node name: Spawn
+
+Node type: Node3D (or anything that derives from it)
+
+When the player gets spawned into the map, they will be teleported to this Node3D's exact global position and rotation.
+
+# Additional Things
+
+Levels will also be able to be paused. This is done by having the code behind an Interactive sync up with the level's clock, which starts at 0 seconds and only runs when the level is actively being played (and not paused). This means that the player can exit the level or game past the beginning of the level, and when they want to come back, they can spawn back at the furthest checkpoint they've reached.
