@@ -34,13 +34,13 @@ Node name: StaticObjects
 
 This node is a great place to put nodes that will always be present in the scene tree while the level is running. If a node won't change state while the level is running, this node is also a good place to put it.
 
-# Spawn
+# Start Point
 
-Node name: Spawn
+Node name: StartPoint
 
 Node type: Node3D (or anything that derives from it)
 
-When the player gets spawned into the map, they will be teleported to this Node3D's exact global position and rotation.
+When the player gets spawned into the level at its very beginning, they will be teleported to this Node3D's exact global position and rotation.
 
 # Additional Things
 
