@@ -27,8 +27,8 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 
 ## Climbing
 
-![Climbing raycast that's just in front of the character](jumpvalley_climbing.png)
+![Climbing raycast that's just in front of the character's collision hitbox](jumpvalley_climbing.png)
 
-In Jumpvalley, the player can climb objects that are marked "IsClimbable". These objects have a boolean metadata entry named "IsClimbable" set to ```true```.
+In Jumpvalley, the player can climb ```CollisionShape3D```s that are marked "IsClimbable". These objects have a boolean metadata entry named "IsClimbable" set to ```true```.
 
-For the current physics frame, the player can climb and stay on the object in a climbing state if the raycast as shown above is within any object marked "IsClimbable".
+For the current physics frame, the player can remain in the climbing state if the raycast as shown above is within any ```CollisionShape3D``` marked "IsClimbable". The raycast's height goes from the bottom of the character to half the height of the character.
