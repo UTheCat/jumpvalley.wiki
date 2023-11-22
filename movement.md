@@ -42,6 +42,15 @@ If the character's movement direction would change the character's position such
 - the X coordinate of the character gets closer to the X coordinate of the collision point OR
 - the Z coordinate of the character gets closer to the Z coordinate of the collision point
 
-then we basically want to move "towards" the ladder, and so, we'll climb up. Otherwise, if both aren't true, we'll climb down.
+then we basically want to move "towards" the ladder, and so, we'll climb up.
+
+In the edge case that:
+
+- the character's X position remains the same while climbing OR
+- the character's Z position remains the same while climbing
+
+we'll also climb up. Instead of climbing down, we climb up because in games like Juke's Towers of Hell and Flood Escape 2, two of the most played games in the obbying community, players climb up ladders more often than climbing down.
+
+Otherwise, if none of the above four cases are true, we'll climb down.
 
 *to-do: probably elaborate on this*
