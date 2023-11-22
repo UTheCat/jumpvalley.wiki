@@ -39,15 +39,15 @@ In order to know whether or not to climb up or down based on user input, we will
 
 If the character's movement direction would change the character's position such that:
 
-- the X coordinate of the character gets closer to the X coordinate of the collision point OR
-- the Z coordinate of the character gets closer to the Z coordinate of the collision point
+- the X-coordinate of the character gets closer to the X-coordinate of the collision point OR
+- the Z-coordinate of the character gets closer to the Z-coordinate of the collision point
 
 then we basically want to move "towards" the ladder, and so, we'll climb up.
 
-In the edge case that:
+In the edge case that the move direction would change the character's position such that:
 
-- the character's X position remains the same while climbing OR
-- the character's Z position remains the same while climbing
+- the difference between the character's X-coordinate and the collision point's X-coordinate remains the same OR
+- the difference between the character's Z coordinate and the collision point's Z-coordinate remains the same
 
 we'll also climb up. Instead of climbing down, we climb up because in games like Juke's Towers of Hell and Flood Escape 2, two of the most played games in the obbying community, players climb up ladders more often than climbing down.
 
