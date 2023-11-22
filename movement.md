@@ -42,6 +42,6 @@ If the character's movement direction would change the character's position such
 - the X coordinate of the character gets closer to the X coordinate of the collision point OR
 - the Z coordinate of the character gets closer to the Z coordinate of the collision point
 
-then we'll climb up. Otherwise, if both aren't true, we'll climb down.
+then we basically want to move "towards" the ladder, and so, we'll climb up. Otherwise, if both aren't true, we'll climb down.
 
 *to-do: probably elaborate on this*
