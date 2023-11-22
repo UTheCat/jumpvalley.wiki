@@ -37,4 +37,11 @@ For the current physics frame, the player can remain in the climbing state if th
 
 In order to know whether or not to climb up or down based on user input, we will need to know if the player's move direction is facing the ladder or not. To find out, we'll need to take advantage of the raycast's hit/collision point returned by Godot's ```Raycast3D.GetCollisionPoint()```.
 
-*to-do: elaborate on this*
+If the character's movement direction would change the character's position such that:
+
+- the X coordinate of the character gets closer to the X coordinate of the collision point OR
+- the Z coordinate of the character gets closer to the Z coordinate of the collision point
+
+then we'll climb up. Otherwise, if both aren't true, we'll climb down.
+
+*to-do: probably elaborate on this*
