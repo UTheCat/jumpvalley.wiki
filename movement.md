@@ -29,6 +29,12 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 
 ![Climbing raycast that's just in front of the character's collision hitbox](jumpvalley_climbing.png)
 
-In Jumpvalley, the player can climb ```CollisionShape3D```s that are marked "IsClimbable". These objects have a boolean metadata entry named "IsClimbable" set to ```true```.
+In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "IsClimbable". These objects have a boolean metadata entry named "IsClimbable" set to ```true```.
 
-For the current physics frame, the player can remain in the climbing state if the raycast as shown above is within any ```CollisionShape3D``` marked "IsClimbable". The raycast's height goes from the bottom of the character to half the height of the character.
+For the current physics frame, the player can remain in the climbing state if the raycast as shown above is within any ```PhysicsBody3D``` marked "IsClimbable". The raycast's height goes from the bottom of the character to half the height of the character.
+
+### Detecting whether to climb up or down based on user input
+
+In order to know whether or not to climb up or down based on user input, we will need to know if the player's move direction is facing the ladder or not. To find out, we'll need to take advantage of the raycast's hit/collision point returned by Godot's ```Raycast3D.GetCollisionPoint()```.
+
+*to-do: elaborate on this*
