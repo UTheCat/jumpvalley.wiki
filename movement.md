@@ -4,7 +4,7 @@ This is a breakdown of how character movement works (or should work) in Jumpvall
 
 Because Jumpvalley is essentially a Juke's Towers of Hell fangame, lots of movement logic borrows from Roblox's handling of character movement.
 
-Thus, the character movement code in Jumpvalley is structured a lot like Roblox's PlayerModule.
+Thus, the character movement code in Jumpvalley contains a few similarities to Roblox's PlayerModule. Though, it's important to note that Jumpvalley's movement code is still structured quite differently from Roblox's PlayerModule.
 
 Similar to how Roblox does it, there's a base class that's responsible for controlling a character. Some of its components include:
 
