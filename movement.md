@@ -47,7 +47,7 @@ then we basically want to move "towards" the ladder, and so, we'll climb up.
 In the edge case that the move direction would change the character's position such that:
 
 - the difference between the character's X-coordinate and the collision point's X-coordinate remains the same OR
-- the difference between the character's Z coordinate and the collision point's Z-coordinate remains the same
+- the difference between the character's Z-coordinate and the collision point's Z-coordinate remains the same
 
 we'll also climb up. Instead of climbing down, we climb up because in games like Juke's Towers of Hell and Flood Escape 2, two of the most played games in the obbying community, players climb up ladders more often than climbing down.
 
