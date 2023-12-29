@@ -33,6 +33,10 @@ In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "is_cli
 
 For the current physics frame, the player can remain in the climbing state if the raycast as shown above is within any ```PhysicsBody3D``` marked "IsClimbable". The raycast's height goes from the bottom of the character to half the height of the character.
 
+### Getting the face of the 3D object that the character is climbing
+
+To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.2 meters. Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of collision.
+
 ### Detecting whether to climb up or down based on user input
 
 In order to know whether or not to climb up or down based on user input, we will need to know if the player's move direction is facing the ladder or not. To find out, we'll need to take advantage of the raycast's hit/collision point returned by Godot's ```Raycast3D.GetCollisionPoint()```.
