@@ -35,7 +35,9 @@ For the current physics frame, the player can remain in the climbing state if th
 
 ### Getting the face of the 3D object that the character is climbing
 
-To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.2 meters. Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of collision.
+To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.2 meters. This raycast will only be active while the player is climbing. Both the raycast's start and end points will be equal to the Y-coordinate of the collision point of the raycast that's responsible for determining whether or not the character should currently be in climbing state.
+
+Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of collision.
 
 ### Detecting whether to climb up or down based on user input
 
