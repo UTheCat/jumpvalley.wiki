@@ -31,11 +31,11 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 
 In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "is_climbable". These objects have a boolean metadata entry named "is_climbable" set to ```true```.
 
-For the current physics frame, the player can remain in the climbing state if the raycast as shown above is within any ```PhysicsBody3D``` marked "IsClimbable". The raycast's height goes from the bottom of the character to half the height of the character.
+For the current physics frame, the player can remain in the climbing state if the raycast as shown above is within any ```PhysicsBody3D``` marked "IsClimbable". (For this section, this raycast will be called the "Primary Climbing Raycast" for simplification purposes.) The raycast's height goes from the bottom of the character to half the height of the character.
 
 ### Getting the face of the 3D object that the character is climbing
 
-To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.2 meters. This raycast will only be active while the player is climbing. Both the raycast's start and end points will be equal to the Y-coordinate of the collision point of the raycast that's responsible for determining whether or not the character should currently be in climbing state.
+To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.2 meters (or some length slightly greater than the offset of the Primary Climbing Raycast from the very front of the character's collision hitbox). This raycast will only be active while the player is climbing. Both the raycast's start and end points will be equal to the Y-coordinate of the collision point of the Primary Climbing Raycast.
 
 Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of collision.
 
