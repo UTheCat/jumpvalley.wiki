@@ -4,6 +4,6 @@ In Jumpvalley, an **interactive** is an object (typically a Godot node) that can
 
 Most of the time, Interactives will be based on Godot nodes.
 
-Nodes that are interactives should use ```NodeInteractive```, the class that handles Interactives that operate off of specific Godot nodes, including their behavior, properties, and metadata. Each of these interactives should get their own instance of ```NodeInteractive```.
+Nodes that are interactives should use ```InteractiveNode```, the class that handles Interactives that operate off of specific Godot nodes, including their behavior, properties, and metadata. Each of these interactives should get their own instance of ```InteractiveNode```.
 
-```NodeInteractive``` provides variables, methods, and events that help developers use the properties and metadata of Godot nodes to create game mechanics.
+```InteractiveNode``` provides variables, methods, and events that help developers use the properties and metadata of Godot nodes to create game mechanics.
