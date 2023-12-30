@@ -10,4 +10,6 @@ Nodes that are interactives should use ```InteractiveNode```, the class that han
 
 ## Binding a node's metadata entry with a C# property
 
+Metadata entries that will be used by a game mechanic derived from ```InteractiveNode``` should each be assigned its own C# property within that class. Changes to this property will also update its corresponding metadata entry with the new value. Avoid using ```GodotObject.SetMeta()``` to change the value of a metadata entry as this change cannot be easily detected without some logic that isn't the most performant.
+
 Note to self: As of writing, Godot does not provide an easy way to respond to a change in a metadata entry's value (at least, to my knowledge). Therefore, this system has to be designed with this limitation in mind.
