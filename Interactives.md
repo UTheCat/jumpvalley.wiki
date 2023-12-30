@@ -1,4 +1,4 @@
-In Jumpvalley, an **interactive** is an object (typically a Godot node) that can change state (typically over time or by user input). All of these should be handled by the ```Interactive``` class in Jumpvalley.
+In Jumpvalley, an **interactive** is an object (typically a Godot node) that can change state (typically over time or by user input). All of these should be handled by the ```Interactive``` class in Jumpvalley, or by a class that inherits from it.
 
 ## Node-based interactives
 
