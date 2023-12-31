@@ -2,13 +2,22 @@ In Jumpvalley, an **interactive** is an object (typically a Godot node) that can
 
 ## Node-based interactives
 
+This is what a sample interactive that operates off of a Godot node looks like:
+
+![Tree structure of an Interactive in Jumpvalley](interactives_structure.png)
+
+- ```InteractiveRootNode``` is the root node of the interactive
+- In the metadata:
+    - ```interactive_type``` is the name of the C# class that will be operating the interactive
+    - ```property1``` and ```property2``` are sample properties. They can be named whatever you want (other than "interactive_type" since it's already taken). Use these to define custom properties for an interactive instead of using custom Godot properties since they cannot be serialized when exported to a .scn file (to my knowledge).
+
 Most of the time, Interactives will be based on Godot nodes.
 
 Nodes that are interactives should use ```InteractiveNode```, the class that handles Interactives that operate off of specific Godot nodes, including their behavior, properties, and metadata. Each of these interactives should get their own instance of ```InteractiveNode```.
 
 ```InteractiveNode``` provides variables, methods, and events that help developers use the properties and metadata of Godot nodes to create game mechanics.
 
-## Binding a node's metadata entry with a C# property
+### Binding a node's metadata entry with a C# property
 
 Metadata entries that will be used by a game mechanic derived from ```InteractiveNode``` should each be assigned its own C# property within that class. Changes to this property will also update its corresponding metadata entry with the new value. (to-do: make a class that handles this)
 
