@@ -17,6 +17,10 @@ Nodes that are interactives should use ```InteractiveNode```, the class that han
 
 ```InteractiveNode``` provides variables, methods, and events that help developers use the properties and metadata of Godot nodes to create game mechanics.
 
+### Using built-in node properties
+
+To use a property that's already built-in to a specific Godot node, in most cases, you should directly access and modify that property. ```InteractiveNode``` has a variable named ```ActualNode``` to help you with this.
+
 ### Binding a node's metadata entry with a C# property
 
 Metadata entries that will be used by a game mechanic derived from ```InteractiveNode``` should each be assigned its own C# property within that class. Changes to this property will also update its corresponding metadata entry with the new value. (to-do: make a class that handles this)
