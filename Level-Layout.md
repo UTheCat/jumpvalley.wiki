@@ -44,4 +44,8 @@ When the player gets spawned into the level at its very beginning, they will be 
 
 # Additional Things
 
-Levels will also be able to be paused. This is done by having the code behind an Interactive sync up with the level's clock, which starts at 0 seconds and only runs when the level is actively being played (and not paused). This means that the player can exit the level or game past the beginning of the level, and when they want to come back, they can spawn back at the furthest checkpoint they've reached.
+### Pausing a level
+
+There will probably be the ability to pause a level.
+
+If this happens, this will be done by having the code behind an Interactive sync up with the level's clock, which starts at 0 seconds and only runs when the level is actively being played (and not paused). This means that the player can exit the level or game past the beginning of the level, and when they want to come back, they can spawn back at the furthest checkpoint they've reached.
