@@ -27,11 +27,12 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 
 ## Climbing
 
-![Climbing raycast that's just in front of the character's collision hitbox](jumpvalley_climbing.png)
+![Climbing raycast that's just in front of the character's collision hitbox](jumpvalley_climbing_area.svg)
+<small>"Character" refers to the player's character. The box shown in this image extends away from the character.</small>
 
 In Jumpvalley, the player can climb ```StaticBody3D```s that are marked "is_climbable". These objects have a boolean metadata entry named "is_climbable" set to ```true```.
 
-For the current physics frame, the player can remain in the climbing state if the raycast as shown above is within any ```StaticBody3D``` marked "IsClimbable". (For this section, this raycast will be called the "Primary Climbing Raycast" for simplification purposes.) The raycast's height goes from the bottom of the character to half the height of the character.
+For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```StaticBody3D```. The box itself starts in the very front of the character's hitbox and extends away from the hitbox by 0.1 meters. The box's width is 0.2 meters and the box's height is 2 meters (the height goes from the bottom of the character to half the height of the character).
 
 ### Getting the face of the 3D object that the character is climbing
 
