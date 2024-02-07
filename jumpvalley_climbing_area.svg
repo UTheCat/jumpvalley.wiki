@@ -38,9 +38,9 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.85589383"
-     inkscape:cx="1009.471"
-     inkscape:cy="689.92202"
+     inkscape:zoom="1.7117877"
+     inkscape:cx="974.41992"
+     inkscape:cy="831.0026"
      inkscape:window-width="1920"
      inkscape:window-height="1009"
      inkscape:window-x="-8"
@@ -87,16 +87,16 @@
        inkscape:transform-center-y="-2.3367384"><tspan
          x="851.65918"
          y="869.03117"
-         id="tspan1">This is the front view of the box that </tspan><tspan
+         id="tspan2">This is the front view of the box that </tspan><tspan
          x="846.33887"
          y="909.03117"
-         id="tspan4">allows the character to climb objects </tspan><tspan
-         x="862.33105"
+         id="tspan3">allows the character to climb objects </tspan><tspan
+         x="847.22168"
          y="949.03117"
-         id="tspan5">when a climbable StaticBody3D is </tspan><tspan
+         id="tspan7">when a climbable PhysicsBody3D is </tspan><tspan
          x="971.72949"
          y="989.03117"
-         id="tspan6">intersecting with it.</tspan></text>
+         id="tspan8">intersecting with it.</tspan></text>
     <text
        xml:space="preserve"
        id="text3"
