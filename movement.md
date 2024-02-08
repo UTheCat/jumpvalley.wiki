@@ -27,18 +27,20 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 
 ## Climbing
 
-![Climbing raycast that's just in front of the character's collision hitbox](jumpvalley_climbing_area.svg)
+![Front view of the box that allows the character to climb objects when a climbable PhysicsBody3D is intersecting with it](jumpvalley_climbing_area.svg)
 <small>"Character" refers to the player's character. The box shown in this image extends away from the character.</small>
 
 In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "is_climbable". These objects have a boolean metadata entry named "is_climbable" set to ```true```.
 
-For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```PhysicsBody3D```. The box itself starts in the very front of the character's hitbox and extends away from the hitbox by 0.1 meters. The box's width is 0.2 meters and the box's height is 2 meters (the height goes from the bottom of the character to half the height of the character).
+For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```PhysicsBody3D```. This document will refer to this box as the "Climbing Hitbox" for simplification purposes. The Climbing Hitbox starts in the very front of the character's hitbox and extends away from the hitbox by 0.1 meters. The Climbing Hitbox's width is 0.2 meters and Climbing Hitbox's height is 2 meters (the height goes from the bottom of the character to half the height of the character).
 
-### Getting the face of the 3D object that the character is climbing
+### Getting the normal of the 3D object that the character is climbing
 
-To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.2 meters (or some length slightly greater than the offset of the Primary Climbing Raycast from the very front of the character's collision hitbox). This raycast will only be active while the player is climbing. Both the raycast's start and end points will be equal to the Y-coordinate of the collision point of the Primary Climbing Raycast.
+![Image showing the normal of the object that the character is climbing on and the character's potential move direction](climbing_up_and_down_v2.svg)
 
-Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of collision.
+To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.25 meters. The raycast length is  greater than the depth of the Climbing Hitbox (0.1 meters) in case the shape of the object being climbed is not a rectangular prism.
+
+Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of the object that the raycast collided with, and therefore, the collided object's corresponding normal.
 
 ### Detecting whether to climb up or down based on user input
 
