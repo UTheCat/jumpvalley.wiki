@@ -51,9 +51,9 @@ From a top view of the object, X coordinate would be X coordinate and Z coordina
 
 Essentially, this is what we're working with:
 
-![2D graph showing the top view of the cylindrical ladder made in Desmos](cylinder_ladder_graph.png)
+![2D graph made in Desmos that shows the top view of the cylindrical ladder](cylinder_ladder_graph.png)
 
-<small>2D graph showing the top view of the cylindrical ladder made in Desmos</small>
+<small>2D graph made in Desmos that shows the top view of the cylindrical ladder</small>
 
 $\theta=\arctan\left(\frac{y}{x}\right)$
 
