@@ -28,6 +28,7 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 ## Climbing
 
 ![Front view of the box that allows the character to climb objects when a climbable PhysicsBody3D is intersecting with it](jumpvalley_climbing_area.svg)
+
 <small>"Character" refers to the player's character. The box shown in this image extends away from the character.</small>
 
 In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "is_climbable". These objects have a boolean metadata entry named "is_climbable" set to ```true```.
@@ -43,6 +44,18 @@ To determine the face of collision with the climbable object, we can use a rayca
 Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of the object that the raycast collided with, and therefore, the collided object's corresponding normal.
 
 ### Detecting whether to climb up or down based on user input
+
+Once we have the normal, we can convert it to an angle we can use. We only need the X and Z components of the normal, so therefore, we can use trignometry that works for 2D objects to get the angle.
+
+From a top view of the object, X coordinate would be X coordinate and Z coordinate would be Y coordinate.
+
+Essentially, this is what we're working with:
+
+![2D graph showing the top view of the cylindrical ladder made in Desmos](cylinder_ladder_graph.png)
+
+<small>2D graph showing the top view of the cylindrical ladder made in Desmos</small>
+
+$\theta=\arctan\left(\frac{y}{x}\right)$
 
 In order to know whether or not to climb up or down based on user input, we will need to know if the player's move direction is facing the ladder or not. To find out, we'll need to take advantage of the raycast's hit/collision point returned by Godot's ```Raycast3D.GetCollisionPoint()```.
 
