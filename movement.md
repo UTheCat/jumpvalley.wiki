@@ -45,6 +45,8 @@ Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of
 
 ### Detecting whether to climb up or down based on user input
 
+This gets slightly complicated so bare with me.
+
 Once we have the ladder collision normal, we can convert it to an angle we can use. This angle corresponds to the ladder collision normal. For simplification purposes, we'll call this angle the "ladder collision angle".
 
 We only need the X and Z components of the ladder collision normal, so therefore, we can use trignometry that works for 2D objects to get the angle.
@@ -76,3 +78,7 @@ We'll need a third angle to determine whether or not. We'll call this angle $\th
 ![Image showing the normal of the object that the character is climbing on and the character's potential move direction](climbing_up_and_down_v2.svg)
 
 This means $\theta_{3}\ =\ \theta_{2}\ -\ \theta$.
+
+Now that we have $\theta_{3}$, this is how we'll determine whether or not the player should climb up or down given the current move direction and ladder collision normal:
+
+If $-\frac{\pi}{2}\le\theta_{3}\le\frac{\pi}{2}$ , we'll climb up. Otherwise, we'll climb down.
