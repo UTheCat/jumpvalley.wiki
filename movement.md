@@ -62,23 +62,3 @@ Therefore, with the ladder collision normal, we can obtain the ladder collision 
 $\theta=\arctan\left(\frac{y}{x}\right)$
 
 where $\theta$ is the ladder collision angle, ${x}$ is the x-coordinate of the ladder collision normal, and ${y}$ is the z-coordinate of the ladder collision normal.
-
-In order to know whether or not to climb up or down based on user input, we will need to know if the player's move direction is facing the ladder or not. To find out, we'll need to take advantage of the raycast's hit/collision point returned by Godot's ```Raycast3D.GetCollisionPoint()```.
-
-If the character's movement direction would change the character's position such that:
-
-- the X-coordinate of the character gets closer to the X-coordinate of the collision point OR
-- the Z-coordinate of the character gets closer to the Z-coordinate of the collision point
-
-then we basically want to move "towards" the ladder, and so, we'll climb up.
-
-In the edge case that the move direction would change the character's position such that:
-
-- the difference between the character's X-coordinate and the collision point's X-coordinate remains the same OR
-- the difference between the character's Z-coordinate and the collision point's Z-coordinate remains the same
-
-we'll also climb up. Instead of climbing down, we climb up because in games like Juke's Towers of Hell and Flood Escape 2, two of the most played games in the obbying community, players climb up ladders more often than climbing down.
-
-Otherwise, if none of the above four cases are true, we'll climb down.
-
-*to-do: probably elaborate on this*
