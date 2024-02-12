@@ -41,21 +41,27 @@ For the current physics frame, the player can remain in the climbing state if th
 
 To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.25 meters. The raycast length is  greater than the depth of the Climbing Hitbox (0.1 meters) in case the shape of the object being climbed is not a rectangular prism.
 
-Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of the object that the raycast collided with, and therefore, the collided object's corresponding normal.
+Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of the object that the raycast collided with, and therefore, the "normal (vector) that the player is climbing on" (as shown in the image of the cylindrical ladder with this text). For simplification purposes, this document will refer to this normal as the "ladder collision normal".
 
 ### Detecting whether to climb up or down based on user input
 
-Once we have the normal, we can convert it to an angle we can use. We only need the X and Z components of the normal, so therefore, we can use trignometry that works for 2D objects to get the angle.
+Once we have the ladder collision normal, we can convert it to an angle we can use. This angle corresponds to the ladder collision normal. For simplification purposes, we'll call this angle the "ladder collision angle".
+
+We only need the X and Z components of the ladder collision normal, so therefore, we can use trignometry that works for 2D objects to get the angle.
 
 From a top view of the object, X coordinate would be X coordinate and Z coordinate would be Y coordinate.
 
 Essentially, this is what we're working with:
 
-![2D graph made in Desmos that shows the top view of the cylindrical ladder](cylinder_ladder_graph.png)
+![2D graph made in Desmos that shows the top view of the cylindrical ladder](cylinder_ladder_graph_edit.svg)
 
 <small>2D graph made in Desmos that shows the top view of the cylindrical ladder</small>
 
+Therefore, with the ladder collision normal, we can obtain the ladder collision angle using this formula:
+
 $\theta=\arctan\left(\frac{y}{x}\right)$
+
+where $\theta$ is the ladder collision angle, ${x}$ is the x-coordinate of the ladder collision normal, and ${y}$ is the z-coordinate of the ladder collision normal.
 
 In order to know whether or not to climb up or down based on user input, we will need to know if the player's move direction is facing the ladder or not. To find out, we'll need to take advantage of the raycast's hit/collision point returned by Godot's ```Raycast3D.GetCollisionPoint()```.
 
