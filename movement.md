@@ -45,7 +45,7 @@ Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of
 
 ### Detecting whether to climb up or down based on user input
 
-This gets slightly complicated so bare with me.
+This gets slightly complicated, so bare with me.
 
 Once we have the ladder collision normal, we can convert it to an angle we can use. This angle corresponds to the ladder collision normal. For simplification purposes, we'll call this angle the "ladder collision angle".
 
