@@ -62,3 +62,17 @@ Therefore, with the ladder collision normal, we can obtain the ladder collision 
 $\theta=\arctan\left(\frac{y}{x}\right)$
 
 where $\theta$ is the ladder collision angle, ${x}$ is the x-coordinate of the ladder collision normal, and ${y}$ is the z-coordinate of the ladder collision normal.
+
+We'll also need the angle corresponding to the move direction. We'll call this angle the move angle.
+
+Just like the ladder collision angle, we can obtain the move angle from the move direction using this formula:
+
+$\theta_{2}=\arctan\left(\frac{y_{2}}{x_{2}}\right)$
+
+where $\theta_{2}$ is the move angle, ${x_{2}}$ is the x-coordinate of the move direction, and ${y_{2}}$ is the z-coordinate of the move direction.
+
+We'll need a third angle to determine whether or not. We'll call this angle $\theta_{3}$ and is the same as what $\theta$ is in this image:
+
+![Image showing the normal of the object that the character is climbing on and the character's potential move direction](climbing_up_and_down_v2.svg)
+
+This means $\theta_{3}\ =\ \theta_{2}\ -\ \theta$.
