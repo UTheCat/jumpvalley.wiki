@@ -33,7 +33,7 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 
 In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "is_climbable". These objects have a boolean metadata entry named "is_climbable" set to ```true```.
 
-For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```PhysicsBody3D```. This document will refer to this box as the "Climbing Hitbox" for simplification purposes. The Climbing Hitbox starts in the very front of the character's hitbox and extends away from the hitbox by 0.1 meters. The Climbing Hitbox's width is 0.2 meters and Climbing Hitbox's height is 2 meters (the height goes from the bottom of the character to half the height of the character).
+For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```PhysicsBody3D```. This document will refer to this box as the "Climbing Hitbox" for simplification purposes. The Climbing Hitbox starts in the very front of the character's hitbox and extends away from the hitbox by 0.1 meters. The Climbing Hitbox's width is 0.25 meters and Climbing Hitbox's height is 2 meters (the height goes from the bottom of the character to half the height of the character).
 
 ### Getting the normal of the 3D object that the character is climbing
 
