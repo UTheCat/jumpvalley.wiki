@@ -81,4 +81,8 @@ This means $\theta_{3}\ =\ \theta_{2}\ -\ \theta$.
 
 Now that we have $\theta_{3}$, this is how we'll determine whether or not the player should climb up or down given the current move direction and ladder collision normal:
 
-If $-\frac{\pi}{2}\le\theta_{3}\le\frac{\pi}{2}$ , we'll climb up. Otherwise, we'll climb down.
+If $\left|\theta_{3}\right|\le\frac{\pi}{2}$ , we'll climb up. Otherwise, we'll climb down. (This means that we climb up if the difference between $\theta_{3}$ and $\theta_{2}$ is less than or equal to $\frac{\pi}{2}$, and we climb down otherwise).
+
+In other words, as long as the ladder collision normal is "in sight of" the move direction, we climb up. Otherwise, we climb down.
+
+Apparently, the algorithm described above for determining $\theta_{3}$ doesn't really work too well if one angle is in the 1st or 4th quadrant and the other angle is in the 2nd or 3rd quadrant. Luckily, Godot's Vector3 class has a `SignedAngleTo` method, making the calculation of $\theta_{3}$ easier for us. You just have to make sure that you rotate the ladder collision normal about the Y-axis by $\frac{\pi}{2}$ radians (180 degrees).
