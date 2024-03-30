@@ -19,6 +19,17 @@ Similar to how Roblox does it, there's a base class that's responsible for contr
 
 Subclasses can then build on top of the base class to cater towards a specific type of controller hardware, (keyboard & mouse, touchscreen, controller, etc.).
 
+## Character properties
+
+First and foremost, it's useful to know some default properties of the player's character in Jumpvalley. These are somewhat arbitraily set, but they've been fine-tuned to make movement smooth for a 3D platformer.
+
+Here are some default properties of the player's character in Jumpvalley:
+
+- **Mass**: 5 kg
+- **Height**: 2 m
+- **Width**: 1 m
+- **Depth (front to back)**: 0.5 m
+
 ## Calculating character movement within the Physics Process frame
 
 Every physics process frame, a velocity is calculated. The velocity is then applied to the character by calling Godot's ```CharacterBody3D.MoveAndSlide()```.
