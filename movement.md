@@ -21,6 +21,8 @@ Subclasses can then build on top of the base class to cater towards a specific t
 
 ## Character properties
 
+*This is not finalized at the moment.*
+
 First and foremost, it's useful to know some default properties of the player's character in Jumpvalley. These are somewhat arbitraily set, but they've been fine-tuned to make movement smooth for a 3D platformer.
 
 Here are some default properties of the player's character in Jumpvalley:
