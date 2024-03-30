@@ -32,6 +32,8 @@ Here are some default properties of the player's character in Jumpvalley:
 - **Width (left to right):** 1 m
 - **Depth (front to back):** 0.5 m
 
+Height, width, and depth as listed here are the dimensions of the character's collision hitbox, which is the main `CollisionShape3D` responsible for allowing the character to collide with things.
+
 ## Calculating character movement within the Physics Process frame
 
 Every physics process frame, a velocity is calculated. The velocity is then applied to the character by calling Godot's ```CharacterBody3D.MoveAndSlide()```.
