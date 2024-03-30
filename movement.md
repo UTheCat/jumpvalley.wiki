@@ -29,7 +29,7 @@ Here are some default properties of the player's character in Jumpvalley:
 
 - **Mass:** 5 kg
 - **Height:** 2 m
-- **Width:** 1 m
+- **Width (left to right):** 1 m
 - **Depth (front to back):** 0.5 m
 
 ## Calculating character movement within the Physics Process frame
