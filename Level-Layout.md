@@ -1,9 +1,5 @@
 Levels will be packaged into Godot .scn or .tscn files. They can be compressed so that they can be moved around the filesystem or the internet faster.
 
-In case a user wants to package the contents of a level (other than its info file) into a Godot package (PCK file), they may do so, and Jumpvalley will try to load it if the name of the Godot package is specified in the info file.
-
-*Note to self: Look into export presets for optimal ways to do this, and in particular, the "export selected scenes and dependencies" option under Export Mode in Resources.*
-
 Levels are built with Godot nodes. The level itself is a root node, and this root node will contain child nodes that correspond to different components of the level. They include:
 
 - Interactives
@@ -43,6 +39,17 @@ Node type: Node3D (or anything that derives from it)
 When the player gets spawned into the level at its very beginning, they will be teleported to this Node3D's exact global position and rotation.
 
 # Additional Things
+
+### Loading external levels from PCK files and resource files (.scn, .tscn, etc.)
+
+Due to security concerns, it might be best to have levels be saved in a custom file format. This is because Godot packages (.pck files) can have scripts in the package. Additionally, Godot resource files (.scn, .tscn) can have scripts embedded into them, and loading these scene files normally (e.g. via Godot's  `ResourceLoader.Load()`) would run these embedded scripts.
+
+For these reasons, getting these files from an unknown source and then running them could potentially run malicious code on your computer.
+
+Therefore, the safest option for now is to only run levels under the Godot resource filesystem (anything under `res://`). This is because files located under `res://` are generally files that the developer has "trusted" to be loaded with the game.
+
+See these issues for details:
+- https://github.com/godotengine/godot-proposals/issues/4925
 
 ### Pausing a level
 
