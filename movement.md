@@ -67,7 +67,7 @@ Godot's `ShapeCast3D` allows us to specify the "direction" that the shape-castin
 
 The properties of the `ShapeCast3D` we'll use is the same as that of the Climbing Hitbox (except that it's a `ShapeCast3D` this time and not an `Area3D`).
 
-For performance reasons, we'll only update this `ShapeCast3D`'s collision information every physics frame that the player is trying to move their character. This is because `ShapeCast3D` collision calculations can be computationally expensive, according to the class's [documentation on the Godot website](https://docs.godotengine.org/en/stable/classes/class_shapecast3d.html#).
+For performance reasons, we'll only update this `ShapeCast3D`'s collision information every physics frame that the player's character is both on a climbable object and is trying to move. This is because `ShapeCast3D` collision calculations can be computationally expensive, according to the class's [documentation on the Godot website](https://docs.godotengine.org/en/stable/classes/class_shapecast3d.html#).
 
 When using `ShapeCast3D.GetCollisionNormal()`, multiple different normals can be detected by the `ShapeCast3D` at a time. Because of this, we'll use the normal *belonging to a climbable object* that's closest to the character's collision hitbox. This is because in real life, climbing works by holding onto whatever objects are closest to you.
 
