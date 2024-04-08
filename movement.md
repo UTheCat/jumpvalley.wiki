@@ -48,15 +48,21 @@ Here's a flow chart to describe this: [GetVelocity() flow chart](https://viewer.
 
 In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "is_climbable". These objects have a boolean metadata entry named "is_climbable" set to ```true```.
 
-For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```PhysicsBody3D```. This document will refer to this box as the "Climbing Hitbox" for simplification purposes. The Climbing Hitbox starts in the very front of the character's hitbox and extends away from the hitbox by 0.1 meters. The Climbing Hitbox's width is 0.25 meters and Climbing Hitbox's height is 2 meters (the height goes from the bottom of the character to half the height of the character).
+For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```PhysicsBody3D```. This document will refer to this box as the "Climbing Hitbox" for simplification purposes.
+
+Here are some properties about the Climbing Hitbox:
+- **Type:** `ShapeCast3D` (it's a Godot class)
+- **Width:** 0.25 meters (left to right)
+- **Height:** from the bottom of the character's collision hitbox to half the height of the character's collision hitbox
+- **Depth:** 0.1 meters (extends away from the very front of the character's collision hitbox)
 
 ### Getting the normal of the 3D object that the character is climbing
 
 ![Image showing the normal of the object that the character is climbing on and the character's potential move direction](climbing_up_and_down_v2.svg)
 
-To determine the face of collision with the climbable object, we can use a raycast that starts from the front of the character's body and extends forward (relative to the character's rotation) by 0.25 meters. The raycast length is  greater than the depth of the Climbing Hitbox (0.1 meters) in case the shape of the object being climbed is not a rectangular prism.
+We need to figure out what normal that the character is climbing. The normal is perpendicular to its corresponding face of a 3d object.
 
-Then, we can use Godot's ```Raycast3D.GetCollisionNormal()``` to get the face of the object that the raycast collided with, and therefore, the "normal (vector) that the player is climbing on" (as shown in the image of the cylindrical ladder with this text). For simplification purposes, this document will refer to this normal as the "ladder collision normal".
+Godot's `ShapeCast3D` allows us to specify the "direction" that the shape-casting will go in. Therefore, we can use it in a way that's somewhat similar to using a ray-cast.
 
 ### Detecting whether to climb up or down based on user input
 
