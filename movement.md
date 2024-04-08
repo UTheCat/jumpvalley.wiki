@@ -60,9 +60,11 @@ Here are some properties about the Climbing Hitbox:
 
 ![Image showing the normal of the object that the character is climbing on and the character's potential move direction](climbing_up_and_down_v2.svg)
 
-We need to figure out what normal that the character is climbing. The normal is perpendicular to its corresponding face of a 3d object.
+We need to figure out what normal that the character is climbing (a normal is perpendicular to its corresponding face of a 3d object). For simplification purposes, we'll call this normal the "Ladder Collision Normal".
 
 Godot's `ShapeCast3D` allows us to specify the "direction" that the shape-casting will go in. Therefore, we can use it in a way that's somewhat similar to using a ray-cast.
+
+When using `ShapeCast3D.GetCollisionNormal()`, multiple different normals. Because multiple ladder collision normals can be detected by the `ShapeCast3D` at a time, we'll use the normal *belonging to a climbable object* that's closest to the character's collision hitbox.
 
 ### Detecting whether to climb up or down based on user input
 
