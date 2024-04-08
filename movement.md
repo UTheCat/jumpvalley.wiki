@@ -64,7 +64,7 @@ We need to figure out what normal that the character is climbing (a normal is pe
 
 Godot's `ShapeCast3D` allows us to specify the "direction" that the shape-casting will go in. Therefore, we can use it in a way that's somewhat similar to using a ray-cast.
 
-When using `ShapeCast3D.GetCollisionNormal()`, multiple different normals. Because multiple ladder collision normals can be detected by the `ShapeCast3D` at a time, we'll use the normal *belonging to a climbable object* that's closest to the character's collision hitbox.
+When using `ShapeCast3D.GetCollisionNormal()`, multiple different normals. Because multiple ladder collision normals can be detected by the `ShapeCast3D` at a time, we'll use the normal *belonging to a climbable object* that's closest to the character's collision hitbox. This is because in real life, climbing works by holding onto whatever objects are closest to you.
 
 ### Detecting whether to climb up or down based on user input
 
