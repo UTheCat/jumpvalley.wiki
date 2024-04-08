@@ -66,6 +66,8 @@ Godot's `ShapeCast3D` allows us to specify the "direction" that the shape-castin
 
 When using `ShapeCast3D.GetCollisionNormal()`, multiple different normals. Because multiple ladder collision normals can be detected by the `ShapeCast3D` at a time, we'll use the normal *belonging to a climbable object* that's closest to the character's collision hitbox. This is because in real life, climbing works by holding onto whatever objects are closest to you.
 
+Once we find the normal that fits this description, we'll use this as the Ladder Collision Normal.
+
 ### Detecting whether to climb up or down based on user input
 
 This gets slightly complicated, so bare with me.
