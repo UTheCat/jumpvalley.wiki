@@ -51,8 +51,9 @@ In Jumpvalley, the player can climb ```PhysicsBody3D```s that are marked "is_cli
 For the current physics frame, the player can remain in the climbing state if the box shown above is intersecting a climbable ```PhysicsBody3D```. This document will refer to this box as the "Climbing Hitbox" for simplification purposes.
 
 Here are some properties about the Climbing Hitbox:
-- **Type:** `ShapeCast3D` (it's a Godot class)
-- **Width:** 0.25 meters (left to right)
+- **Type:** `Area3D` (it's a Godot class)
+- **Shape:** Box
+- **Width:** 0.25 meters (from the left of the character to the right of the character)
 - **Height:** from the bottom of the character's collision hitbox to half the height of the character's collision hitbox
 - **Depth:** 0.1 meters (extends away from the very front of the character's collision hitbox)
 
