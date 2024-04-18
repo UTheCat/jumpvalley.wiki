@@ -1,3 +1,1 @@
-Welcome to Jumpvalley!
-
-hai
+Welcome to Jumpvalley's repository wiki!
