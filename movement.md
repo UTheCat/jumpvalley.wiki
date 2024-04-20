@@ -68,7 +68,9 @@ We need to figure out what normal the character is currently climbing (a normal 
 
 Godot's `ShapeCast3D` allows us to specify the "direction" that the shape-casting will go in. Therefore, we can use it in a way that's somewhat similar to using a ray-cast. `ShapeCast3D` actually has a method named `GetCollisionNormal` which will help us find out the Ladder Collision Normal.
 
-The properties of the `ShapeCast3D` we'll use is the same as that of the Climbing Hitbox (except that it's a `ShapeCast3D` this time and not an `Area3D`).
+The properties of the `ShapeCast3D` we'll use is the same as that of the Climbing Hitbox with these exceptions:
+- It's a `ShapeCast3D` this time and not an `Area3D`
+- An additional 1 meter is added to the `ShapeCast3D`'s height to prevent the player's character from getting stuck while climbing when at the very top or bottom of a ladder
 
 For performance reasons, we'll only update this `ShapeCast3D`'s collision information every physics frame that the player's character is both on a climbable object and is trying to move. This is because `ShapeCast3D` collision calculations can be computationally expensive, according to the class's [documentation on the Godot website](https://docs.godotengine.org/en/stable/classes/class_shapecast3d.html#).
 
