@@ -12,7 +12,7 @@ There's a class that auto-generates the settings menu based on how they're writt
 
 ### The settings JSON file
 
-The settings JSON file stored on the user's filesystem is named `settings.json` and is formatted like this:
+The settings JSON file stored on the user's filesystem is formatted like this:
 
 ```json
 {
