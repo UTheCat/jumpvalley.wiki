@@ -9,3 +9,22 @@ Because settings can be grouped into categories, another C# class, `SettingGroup
 On the filesystem, the game's settings are stored in a JSON file. Whenever the user changes a setting, this file gets updated.
 
 There's a class that auto-generates the settings menu based on how they're written in the game's code.
+
+### The settings JSON file
+
+The settings JSON file stored on the user's filesystem is named `settings.json` and is formatted like this:
+
+```json
+{
+    "[setting group name]": {
+        "settings": {
+            "[setting name]": "[setting value]"
+        },
+
+        "subgroups": [
+
+        ]
+    }
+}
+```
+where the subgroups list contains a list of nested setting groups.
