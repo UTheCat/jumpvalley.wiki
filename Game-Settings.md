@@ -18,9 +18,9 @@ The settings JSON file stored on the user's filesystem is formatted like this:
 
 ```json
 {
-    "[setting group name]": {
+    "[setting group ID]": {
         "settings": {
-            "[setting name]": "[setting value]"
+            "[setting ID]": "[setting value]"
         },
 
         "subgroups": [
