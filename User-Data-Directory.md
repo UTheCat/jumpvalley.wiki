@@ -1,0 +1,3 @@
+If exporting a build of Jumpvalley using the feature tag named `jumpvalley_custom_user_dir`, the exported Jumpvalley build will use a custom user data directory. This directory is named `Jumpvalley`, and its parent folder is the same as the parent folder of Godot's user data directory (as specified in the [relevant section in the Godot documentation](https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html#accessing-persistent-user-data-user)).
+
+Otherwise, Jumpvalley will use Godot's default user settings folder location for projects.

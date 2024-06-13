@@ -30,5 +30,3 @@ The settings JSON file stored on the user's filesystem is formatted like this:
 }
 ```
 where the subgroups list contains a list of nested setting groups.
-
-If exporting a build of Jumpvalley using the feature tag named `jumpvalley_custom_user_dir`, the exported Jumpvalley build will use a custom user data directory. This directory is named `Jumpvalley`, and its parent folder is the same as the parent folder of Godot's user data directory (as specified in the [relevant section in the Godot documentation](https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html#accessing-persistent-user-data-user)).
