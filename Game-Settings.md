@@ -8,7 +8,7 @@ Because settings can be grouped into categories, another C# class, `SettingGroup
 
 Both `SettingGroup` and `SettingBase` inherit from the Godot `Node` class to take advantage of the node parent-child system in Godot.
 
-On the filesystem, the game's settings are stored in a JSON file. Whenever the user closes the settings menu or exits the game, the settings file is saved.
+On the filesystem, the game's settings are stored in a JSON file. Whenever the user closes the settings menu or exits the game, the settings file is updated.
 
 There's a class that auto-generates the settings menu based on how they're written in the game's code.
 
