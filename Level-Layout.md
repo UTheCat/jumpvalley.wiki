@@ -38,6 +38,8 @@ Node type: Node3D (or anything that derives from it)
 
 When the player gets spawned into the level at its very beginning, they will be teleported to this Node3D's exact global position and rotation.
 
+If this node contains a boolean metadata entry named `teleport_on_top` that's set to true, the player's character will get spawned right on top of this node.
+
 # Additional Things
 
 ### Loading external levels from PCK files and resource files (.scn, .tscn, etc.)
