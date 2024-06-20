@@ -6,10 +6,13 @@ This is what a sample interactive that operates off of a Godot node looks like:
 
 ![Tree structure of an Interactive in Jumpvalley](interactives_structure.png)
 
-- ```InteractiveRootNode``` is the root node of the interactive
-- In the metadata:
-    - ```interactive_type``` is the name of the C# class that will be operating the interactive
+- ```InteractiveRootNode``` is the root node of the interactive.
+
+The root node has a child node whose name begins with `_Interactive`. This child node tells the game that the root node belongs to an interactive and has some properties in its metadata that you can use to customize the interactive.
+- In its metadata:
+    - ```type``` is the name of the C# class that will be operating the interactive.
     - ```property1``` and ```property2``` are sample properties. They can be named whatever you want (other than "interactive_type" since it's already taken). Use these to define custom properties for an interactive instead of using custom Godot properties since they cannot be serialized when exported to a .scn file (to my knowledge).
+- This child node doesn't have to be exactly named `_Interactive`. As long as its name begins with `_Interactive`, it should work.
 
 Most of the time, Interactives will be based on Godot nodes.
 
