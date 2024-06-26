@@ -33,7 +33,8 @@ Here are some default properties of the player's character in Jumpvalley:
 - **Height:** 2 m
 - **Width (left to right):** 1 m
 - **Depth (front to back):** 0.5 m
-- **Acceleration:** 144 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
+- **Acceleration and deceleration (while on the ground):** 180 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
+- **Acceleration and deceleration (while in the air):** 90 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
 
 Your velocity in the XZ plane (basically velocity as if you were always on the ground and didn't move up or down) changes at the same rate regardless of direction in the XZ plane. This basically means you speed up and slow down at the same rate.
 
