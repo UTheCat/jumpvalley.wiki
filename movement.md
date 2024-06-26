@@ -36,8 +36,6 @@ Here are some default properties of the player's character in Jumpvalley:
 - **Acceleration and deceleration (while on the ground):** 180 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
 - **Acceleration and deceleration (while in the air):** 90 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
 
-Your velocity in the XZ plane (basically velocity as if you were always on the ground and didn't move up or down) changes at the same rate regardless of direction in the XZ plane. This basically means you speed up and slow down at the same rate.
-
 Height, width, and depth as listed here are the dimensions of the character's collision hitbox, which is the main `CollisionShape3D` responsible for allowing the character to collide with things.
 
 ## Calculating character movement within the Physics Process frame
