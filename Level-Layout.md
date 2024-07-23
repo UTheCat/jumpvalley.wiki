@@ -30,15 +30,13 @@ Node name: StaticObjects
 
 This node is a great place to put nodes that will always be present in the scene tree while the level is running. If a node won't change state while the level is running, this node is also a good place to put it.
 
-# Start Point
+# Checkpoints
 
-Node name: StartPoint
+Node name: Checkpoints
 
-Node type: Node3D (or anything that derives from it)
+This is an interactive with a type name of `CheckpointSet`.
 
-When the player gets spawned into the level at its very beginning, they will be teleported to this Node3D's exact global position and rotation.
-
-If this node contains a boolean metadata entry named `teleport_on_top` that's set to true, the player's character will get spawned right on top of this node.
+It holds the level's checkpoints, with the checkpoint at index 0 being the level's start point.
 
 # Additional Things
 
