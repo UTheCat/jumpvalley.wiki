@@ -38,6 +38,12 @@ This is an interactive with a type name of `CheckpointSet`.
 
 It holds the level's checkpoints, with the checkpoint at index 0 being the level's start point.
 
+# Lighting
+
+Node name: Lighting
+
+Contains the nodes that specify the level's lighting. If you want the level to have its own `Environment` and `DirectionalLight3D` instances, you should specify it here.
+
 # Additional Things
 
 ### Loading external levels from PCK files and resource files (.scn, .tscn, etc.)
