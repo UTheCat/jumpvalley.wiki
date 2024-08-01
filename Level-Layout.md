@@ -4,8 +4,9 @@ Levels are built with Godot nodes. The level itself is a root node, and this roo
 
 - Interactives
 - Music
-- Static Objects
-- Start Point
+- StaticObjects
+- Checkpoints
+- Lighting
 
 # Interactives
 
@@ -24,7 +25,7 @@ This node contains the directory paths of the level's music. It's organized into
 - Primary Music (Node name: PrimaryMusic): The music that will be played when the player isn't in a music zone. This node can be omitted, and if that's the case, the primary lobby music will be used as the primary music instead.
 - Music Zones (Node name: MusicZones): The music that's organized into music zones, specified regions that will each play their own music when the player is in the corresponding region.
 
-# Static Objects
+# StaticObjects
 
 Node name: StaticObjects
 
@@ -43,6 +44,10 @@ It holds the level's checkpoints, with the checkpoint at index 0 being the level
 Node name: Lighting
 
 Contains the nodes that specify the level's lighting. If you want the level to have its own `Environment` and `DirectionalLight3D` instances, you should specify it here.
+
+- To specify an `Environment` instance to use when playing the level, set a metadata entry in the Lighting node named `level_environment` to an `Environment` instance of your choice.
+
+- To specify a `DirectionalLight3D` to use when playing the level, add a `DirectionalLight3D` named `LevelDirectionalLight` as a child of the Lighting node.
 
 # Additional Things
 
