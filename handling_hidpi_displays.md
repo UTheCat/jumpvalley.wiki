@@ -1,0 +1,26 @@
+# Handling HiDPI displays
+
+## Feature status
+
+This feature hasn't been implemented yet, but is planned.
+
+## Summary
+
+Handling HiDPI displays in Jumpvalley is handled using the [tips suggested in the Godot documentation](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html#hidpi-support).
+
+## Current UI Scaling behavior
+
+Jumpvalley currently applies a simple approach to making the UI not become too small on HiDPI displays.
+
+This approach:
+- Uses `viewport` stretch mode
+- Caps window width to 1920 pixels
+- Caps window height to 1080 pixels
+
+1920x1080 is used since Jumpvalley (the app) is supposed to render 3D objects using a max window width of 1920 px and max window height of 1080 px.
+
+## Placement in codebase
+
+The code that handles this is under the `JumpvalleyApp` namespace.
+
+Because apps that use Jumpvalley as a codebase may handle UI scaling differently, it makes sense to let the developers of such apps use the Godot API to handle UI scaling for their own apps.
