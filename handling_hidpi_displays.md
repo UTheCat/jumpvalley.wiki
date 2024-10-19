@@ -14,10 +14,16 @@ Jumpvalley currently applies a simple approach to making the UI not become too s
 
 This approach:
 - Uses `viewport` stretch mode
-- Caps window width to 1920 pixels
-- Caps window height to 1080 pixels
+- Window width is set to the smallest of these lengths:
+    - 1920 pixels
+    - Display width in pixels
+    - Current window width (e.g. when window isn't maximized or fullscreen)
+- Window height is set to the smallest of these lengths:
+    - 1080 pixels
+    - Display height in pixels
+    - Current window height (e.g. when window isn't maximized or fullscreen)
 
-1920x1080 is used since Jumpvalley (the app) is supposed to render 3D objects using a max window width of 1920 px and max window height of 1080 px.
+1920 pixels and 1080 pixels are used as maximum values since Jumpvalley (the app) is supposed to render 3D objects using a max window width of 1920 px and max window height of 1080 px.
 
 ## Placement in codebase
 
@@ -33,4 +39,4 @@ The client can toggle HiDpiAdapter on and off.
 
 **When on:** The logic mentioned in Current UI Scaling Behavior is used.
 
-**When off:** Window stretching and the logic mentioned in Current UI Scaling Behavior are both disabled.
+**When off:** Window stretching and the logic mentioned in Current UI Scaling Behavior are both disabled. Window width and height aren't capped by `HiDpiAdapter`.
