@@ -24,3 +24,13 @@ This approach:
 The code that handles this is under the `JumpvalleyApp` namespace.
 
 Because apps that use Jumpvalley as a codebase may handle UI scaling differently, it makes sense to let the developers of such apps use the Godot API to handle UI scaling for their own apps.
+
+## How the class that handles this can be used
+
+Currently, the class that handles this is `HiDpiAdapter`.
+
+The client can toggle HiDpiAdapter on and off.
+
+**When on:** The logic mentioned in Current UI Scaling Behavior is used.
+
+**When off:** Window stretching and the logic mentioned in Current UI Scaling Behavior are both disabled.
