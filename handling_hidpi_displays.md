@@ -60,7 +60,7 @@ ResizeViewport:
 Currently, approach #2 is used.
 
 - The nice thing about the `canvas_items` stretch mode is that it doesn't affect 3D (according to the Godot documentation).
-- 1152 pixels and 648 pixels are used as maximum values since Jumpvalley's UI was designed using the 1152x648 resolution.
+- 1152 pixels and 648 pixels are used as maximum values since Jumpvalley's UI was designed using the 1152x648 resolution. 1920 pixels by 1080 pixels might be used in the future though.
 
 ## Placement in codebase
 
