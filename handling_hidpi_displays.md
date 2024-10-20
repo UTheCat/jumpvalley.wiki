@@ -38,14 +38,21 @@ Approach #2:
     - Set `display/window/size/window_width_override` to 1152 pixels
     - Set `display/window/size/window_height_override` to 648 pixels
     - Set `display/window/stretch/aspect` to "Expand"
+- Store initial viewport width defined in project settings in a variable named `initialViewportWidth`
+- Store initial viewport height defined in project settings in a variable named `initialViewportHeight`
 - Have a method named `ResizeViewport` that works like this:
 
 ```
 ResizeViewport:
-    if (NOT HiDpiAdapter.Enabled OR (window width <= 1920 AND window height <= 1080)):
+    if (NOT HiDpiAdapter.Enabled
+        OR (
+            window width <= initialViewportWidth
+            AND window height <= initialViewportHeight
+            )
+        ):
         Set window stretch mode to 'disabled'
     else
-        Set window stretch mode to 'viewport'
+        Set window stretch mode to 'canvas_items'
 ```
 
 - `ResizeViewport` is called whenever
