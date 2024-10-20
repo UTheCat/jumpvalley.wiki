@@ -17,11 +17,11 @@ This approach:
 - Window width is set to the smallest of these lengths:
     - 1920 pixels
     - Display width in pixels
-    - Current window width (e.g. when window isn't maximized or fullscreen)
+    - Width of window's client area (e.g. when window isn't maximized or fullscreen)
 - Window height is set to the smallest of these lengths:
     - 1080 pixels
     - Display height in pixels
-    - Current window height (e.g. when window isn't maximized or fullscreen)
+    - Height of window's client area (e.g. when window isn't maximized or fullscreen)
 
 1920 pixels and 1080 pixels are used as maximum values since Jumpvalley (the app) is supposed to render 3D objects using a max window width of 1920 px and max window height of 1080 px.
 
