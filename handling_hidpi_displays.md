@@ -15,13 +15,14 @@ Jumpvalley currently applies a simple approach to making the UI not become too s
 This approach:
 - Uses `viewport` stretch mode
 - Window width is set to the smallest of these lengths:
+    - Width of window's client area (e.g. when window isn't maximized or fullscreen)
     - 1920 pixels
     - Display width in pixels
-    - Width of window's client area (e.g. when window isn't maximized or fullscreen)
+    
 - Window height is set to the smallest of these lengths:
+    - Height of window's client area (e.g. when window isn't maximized or fullscreen)
     - 1080 pixels
     - Display height in pixels
-    - Height of window's client area (e.g. when window isn't maximized or fullscreen)
 
 1920 pixels and 1080 pixels are used as maximum values since Jumpvalley (the app) is supposed to render 3D objects using a max window width of 1920 px and max window height of 1080 px.
 
