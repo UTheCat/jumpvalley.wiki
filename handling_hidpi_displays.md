@@ -4,16 +4,22 @@
 
 This feature hasn't been implemented yet, but is planned.
 
-## Summary
+## Introduction
 
-Handling HiDPI displays in Jumpvalley is handled using the [tips suggested in the Godot documentation](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html#hidpi-support).
+Handling HiDPI displays in Jumpvalley is handled based on the [tips suggested in the Godot documentation](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html#hidpi-support).
+
+Currently, the class that handles this is `HiDpiAdapter`.
 
 ## Current UI Scaling behavior
 
-Jumpvalley currently applies a simple approach to making the UI not become too small on HiDPI displays.
+Two ways of implementing this are listed here.
 
-This approach:
-- Uses `viewport` stretch mode
+A boolean variable `HiDpiAdapter.Enabled` is true when one of the approaches below should be used,
+and false otherwise.
+
+Approach #1:
+
+- Uses `viewport` stretch mode when `HiDpiAdapter.Enabled` is true
 - Window width is set to the smallest of these lengths:
     - Width of window's client area (e.g. when window isn't maximized or fullscreen)
     - 1920 pixels
@@ -24,6 +30,30 @@ This approach:
     - 1080 pixels
     - Display height in pixels
 
+Approach #2:
+
+- In project settings:
+    - Set `display/window/size/viewport_width` to 1920 pixels
+    - Set `display/window/size/viewport_height` to 1080 pixels
+    - Set `display/window/size/window_width_override` to 1152 pixels
+    - Set `display/window/size/window_height_override` to 648 pixels
+    - Set `display/window/stretch/aspect` to "Expand"
+- Have a method named `ResizeWindow` that works like this:
+
+```
+ResizeWindow:
+    if (NOT HiDpiAdapter.Enabled OR (window width <= 1920 AND window height <= 1080)):
+        Set window stretch mode to 'disabled'
+    else
+        Set window stretch mode to 'viewport'
+```
+
+- `ResizeWindow` is called whenever
+    - Window is resized (if `HiDpiAdapter.Enabled` is true)
+    - `HiDpiAdapter.Enabled` is toggled
+
+Currently, approach #2 is used.
+
 1920 pixels and 1080 pixels are used as maximum values since Jumpvalley (the app) is supposed to render 3D objects using a max window width of 1920 px and max window height of 1080 px.
 
 ## Placement in codebase
@@ -33,8 +63,6 @@ The code that handles this is under the `JumpvalleyApp` namespace.
 Because apps that use Jumpvalley as a codebase may handle UI scaling differently, it makes sense to let the developers of such apps use the Godot API to handle UI scaling for their own apps.
 
 ## How the class that handles this can be used
-
-Currently, the class that handles this is `HiDpiAdapter`.
 
 The client can toggle HiDpiAdapter on and off.
 
