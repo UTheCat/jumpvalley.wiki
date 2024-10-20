@@ -17,7 +17,7 @@ Two ways of implementing this are listed here.
 A boolean variable `HiDpiAdapter.Enabled` is true when one of the approaches below should be used,
 and false otherwise.
 
-Approach #1:
+### Approach #1
 
 - Uses `viewport` stretch mode when `HiDpiAdapter.Enabled` is true
 - Window width is set to the smallest of these lengths:
@@ -30,13 +30,11 @@ Approach #1:
     - 1080 pixels
     - Display height in pixels
 
-Approach #2:
+### Approach #2
 
 - In project settings:
-    - Set `display/window/size/viewport_width` to 1920 pixels
-    - Set `display/window/size/viewport_height` to 1080 pixels
-    - Set `display/window/size/window_width_override` to 1152 pixels
-    - Set `display/window/size/window_height_override` to 648 pixels
+    - Set `display/window/size/viewport_width` to 1152 pixels
+    - Set `display/window/size/viewport_height` to 648 pixels
     - Set `display/window/stretch/aspect` to "Expand"
 - Store initial viewport width defined in project settings in a variable named `initialViewportWidth`
 - Store initial viewport height defined in project settings in a variable named `initialViewportHeight`
@@ -61,7 +59,8 @@ ResizeViewport:
 
 Currently, approach #2 is used.
 
-1920 pixels and 1080 pixels are used as maximum values since Jumpvalley (the app) is supposed to render 3D objects using a max window width of 1920 px and max window height of 1080 px.
+- The nice thing about the `canvas_items` stretch mode is that it doesn't affect 3D (according to the Godot documentation).
+- 1152 pixels and 648 pixels are used as maximum values since Jumpvalley's UI was designed using the 1152x648 resolution.
 
 ## Placement in codebase
 
