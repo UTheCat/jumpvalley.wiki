@@ -38,17 +38,17 @@ Approach #2:
     - Set `display/window/size/window_width_override` to 1152 pixels
     - Set `display/window/size/window_height_override` to 648 pixels
     - Set `display/window/stretch/aspect` to "Expand"
-- Have a method named `ResizeWindow` that works like this:
+- Have a method named `ResizeViewport` that works like this:
 
 ```
-ResizeWindow:
+ResizeViewport:
     if (NOT HiDpiAdapter.Enabled OR (window width <= 1920 AND window height <= 1080)):
         Set window stretch mode to 'disabled'
     else
         Set window stretch mode to 'viewport'
 ```
 
-- `ResizeWindow` is called whenever
+- `ResizeViewport` is called whenever
     - Window is resized (if `HiDpiAdapter.Enabled` is true)
     - `HiDpiAdapter.Enabled` is toggled
 
