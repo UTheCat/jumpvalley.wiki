@@ -64,6 +64,30 @@ Currently, approach #2 is used.
 - The nice thing about the `canvas_items` stretch mode is that it doesn't affect 3D (according to the Godot documentation).
 - 1920 pixels and 1080 pixels are used as maximum values since Jumpvalley's UI is currently designed using 1920x1080 resolution (it used to be 1152x648).
 
+### Approach #3
+
+- In project settings:
+    - Set `display/window/size/viewport_width` to 1920 pixels
+    - Set `display/window/size/viewport_height` to 1080 pixels
+    - Set `display/window/size/window_width_override` to 1152 pixels
+    - Set `display/window/size/window_height_override` to 648 pixels
+    - Set `display/window/stretch/aspect` to "expand"
+    - Set `display/window/stretch/mode` to "disabled"
+
+- Define a constant named `BASE_DPI` in the HiDpiAdapter class. Set this constant equal to `96` dots per inch since this is the screen DPI that Jumpvalley's GUI was originally designed with.
+- Godot's DisplayServer singleton exposes a method named ScreenGetDpi(). Use it.
+- Godot's Window class also exposes a property named ContentScaleFactor. Use it.
+
+- Have a method named `ResizeUi` in the HiDpiAdapter class that resizes the UI based on the current screen's DPI.
+
+Code for ResizeUi method (where `window` is the window on the screen being affected):
+```
+ResizeUi():
+    window.ContentScaleFactor = Enabled ? (ScreenGetDpi() / BASE_DPI) : 1
+```
+
+ResizeUi method is called whenever window is resized and `HiDpiAdapter.Enabled` is true.
+
 ## Placement in codebase
 
 The code that handles this is under the `JumpvalleyApp` namespace.
