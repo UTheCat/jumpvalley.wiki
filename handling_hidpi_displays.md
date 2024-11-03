@@ -72,7 +72,7 @@ ResizeViewport:
     - Set `display/window/stretch/aspect` to "expand"
     - Set `display/window/stretch/mode` to "disabled"
 
-- Expose a property in HiDpiAdapter (of type `float`) named `BaseDpi`. Default this property to 96 dots per inch since this is the screen DPI that Jumpvalley's GUI was originally designed with.
+- Expose a property in HiDpiAdapter (of type `int`) named `BaseDpi`. Default this property to 96 dots per inch since this is the screen DPI that Jumpvalley's GUI was originally designed with.
 - Godot's DisplayServer singleton exposes a method named ScreenGetDpi(). Use it.
 - Godot's Window class also exposes a property named ContentScaleFactor. Use it.
 
