@@ -75,6 +75,8 @@ ResizeViewport:
 - Expose a property in HiDpiAdapter (of type `int`) named `BaseDpi`. Default this property to 96 dots per inch since this is the screen DPI that Jumpvalley's GUI was originally designed with.
 - Godot's DisplayServer singleton exposes a method named ScreenGetDpi(). Use it.
 - Godot's Window class also exposes a property named ContentScaleFactor. Use it.
+- `window` is a private attribute of `HiDpiAdapter` storing the window on the screen being affected by the `HiDpiAdapter`
+- One may choose to set the `HiDpiAdapter.MaxContentScaleFactor` member property. This caps what `HiDpiAdapter.window.ContentScaleFactor` can be set to. Setting `MaxContentScaleFactor` to -1 (or any float less than zero) indicates that there should be no cap (which is the default).
 
 - Have a method named `ResizeUi` in the HiDpiAdapter class that resizes the UI based on the current screen's DPI.
 
