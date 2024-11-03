@@ -59,12 +59,10 @@ ResizeViewport:
     - Window is resized (if `HiDpiAdapter.Enabled` is true)
     - `HiDpiAdapter.Enabled` is toggled
 
-Currently, approach #2 is used.
-
 - The nice thing about the `canvas_items` stretch mode is that it doesn't affect 3D (according to the Godot documentation).
 - 1920 pixels and 1080 pixels are used as maximum values since Jumpvalley's UI is currently designed using 1920x1080 resolution (it used to be 1152x648).
 
-### Approach #3
+### Approach #3 (Currently in use)
 
 - In project settings:
     - Set `display/window/size/viewport_width` to 1920 pixels
