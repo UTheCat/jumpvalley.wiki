@@ -85,8 +85,8 @@ Code for ResizeUi method (where `window` is the window on the screen being affec
 ResizeUi():
     if Enabled:
         dpi = ScreenGetDpi()
-        if (dpi > BASE_DPI):
-            window.ContentScaleFactor = dpi / BASE_DPI
+        if (BaseDpi > 0 && dpi > BaseDpi):
+            window.ContentScaleFactor = dpi / BaseDpi
             return
     
     window.ContentScaleFactor = 1
