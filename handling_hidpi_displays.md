@@ -83,7 +83,13 @@ Currently, approach #2 is used.
 Code for ResizeUi method (where `window` is the window on the screen being affected):
 ```
 ResizeUi():
-    window.ContentScaleFactor = Enabled ? (ScreenGetDpi() / BASE_DPI) : 1
+    if Enabled:
+        dpi = ScreenGetDpi()
+        if (dpi > BASE_DPI):
+            window.ContentScaleFactor = dpi / BASE_DPI
+            return
+    
+    window.ContentScaleFactor = 1
 ```
 
 ResizeUi method is called whenever window is resized and `HiDpiAdapter.Enabled` is true.
