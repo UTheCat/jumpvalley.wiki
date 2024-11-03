@@ -78,11 +78,11 @@ ResizeViewport:
 - `window` is a private attribute of `HiDpiAdapter` storing the window on the screen being affected by the `HiDpiAdapter`
 - One may choose to set the `HiDpiAdapter.MaxContentScaleFactor` member property. This caps what `HiDpiAdapter.window.ContentScaleFactor` can be set to. Setting `MaxContentScaleFactor` to -1 (or any float less than zero) indicates that there should be no cap (which is the default).
 
-- Have a method named `ResizeUi` in the HiDpiAdapter class that resizes the UI based on the current screen's DPI.
+- Have a method named `ResizeGui` in the HiDpiAdapter class that resizes the UI based on the current screen's DPI.
 
-Code for ResizeUi method (where `window` is the window on the screen being affected):
+Code for ResizeGui method (where `window` is the window on the screen being affected):
 ```
-ResizeUi():
+ResizeGui():
     if Enabled:
         dpi = ScreenGetDpi()
         if (BaseDpi > 0 && dpi > BaseDpi):
@@ -92,7 +92,7 @@ ResizeUi():
     window.ContentScaleFactor = 1
 ```
 
-ResizeUi method is called whenever window is resized and `HiDpiAdapter.Enabled` is true.
+ResizeGui method is called whenever window is resized and `HiDpiAdapter.Enabled` is true.
 
 ## Placement in codebase
 
