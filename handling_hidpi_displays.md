@@ -86,7 +86,11 @@ ResizeGui():
     if Enabled:
         dpi = ScreenGetDpi()
         if (BaseDpi > 0 && dpi > BaseDpi):
-            window.ContentScaleFactor = dpi / BaseDpi
+            factor = dpi / BaseDpi
+
+            if (MaxContentScaleFactor < 0) factor = min(factor, MaxContentScaleFactor)
+
+            window.ContentScaleFactor = factor
             return
     
     window.ContentScaleFactor = 1
