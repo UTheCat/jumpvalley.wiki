@@ -4,7 +4,7 @@ This is a breakdown of how character movement works (or should work) in Jumpvall
 
 I'm not a physics major, so if anything is off here, feel free to [post an issue on the Jumpvalley repository](https://github.com/UTheCat/jumpvalley/issues/new). Please note that Jumpvalley physics aren't really intended to be super realistic.
 
-Because Jumpvalley is essentially a Juke's Towers of Hell fangame, lots of movement logic borrows from Roblox's handling of character movement.
+Because Jumpvalley is essentially a Juke's Towers of Hell and Flood Escape 2 combo, lots of movement logic borrows from Roblox's handling of character movement.
 
 Thus, the character movement code in Jumpvalley contains a few similarities to Roblox's PlayerModule. Though, it's important to note that Jumpvalley's movement code is still structured quite differently from Roblox's PlayerModule.
 
