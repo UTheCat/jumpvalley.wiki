@@ -2,7 +2,7 @@
 
 ## Feature status
 
-This feature hasn't been implemented yet, but is planned.
+As of v0.5.0, Jumpvalley implements this using Approach #3 as listed below.
 
 ## Introduction
 
