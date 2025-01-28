@@ -16,7 +16,7 @@ Relative to Jumpvalley's repository root, the unit testing code is placed under 
 
 Relative to `src/test` as mentioned above, the `core` subdirectory contains the code that performs unit testing on Jumpvalley's Core API. This code is under the `JumpvalleyCoreTest` namespace.
 
-Because code under this namespace performs unit testing on the core API (and is not the core API itself), backwards-compatibility does not have to be taken into consideration for code under the `JumpvalleyCoreTest` namespace.
+Because code under this namespace performs unit testing on the core API (and isn't part of the core API itself), backwards-compatibility does not have to be taken into consideration for code under the `JumpvalleyCoreTest` namespace.
 
 ### src/test/app
 
