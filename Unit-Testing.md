@@ -18,9 +18,13 @@ Relative to `src/test` as mentioned above, the `core` subdirectory contains the 
 
 Because code under this namespace performs unit testing on the core API (and isn't part of the core API itself), backwards-compatibility does not have to be taken into consideration for code under the `JumpvalleyCoreTest` namespace.
 
+Code under `JumpvalleyCoreTest` is in its own assembly that's located in this directory and is named `jumpvalley_core_test.csproj`.
+
 ### src/test/app
 
 Relative to `src/test` as mentioned above, the `app` subdirectory contains the code that performs unit testing on the code written specifically for the Jumpvalley app. This code is under the `JumpvalleyAppTest` namespace.
+
+Code under `JumpvalleyAppTest` is in its own assembly that's located in this directory and is named `jumpvalley_app_test.csproj`.
 
 ## Excluding unit testing stuff from release builds
 
@@ -29,3 +33,5 @@ To optimize the file size of Jumpvalley releases, these are excluded from releas
 - NUnit dependency
 - Unit tests for the core API
 - Unit tests for the code written specifically for the Jumpvalley app
+
+To achieve this, the NUnit dependency is only listed in `jumpvalley_core_test.csproj` and `jumpvalley_app_test.csproj`.
