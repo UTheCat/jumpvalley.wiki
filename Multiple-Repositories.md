@@ -29,7 +29,7 @@ The Jumpvalley Level Player is responsible for playing levels on the user's comp
 
 #### The Jumpvalley Level Player as its own component
 
-Making Jumpvalley's Level Player be its own component makes it easier to integrate with other apps. For example, someone making a spinoff of [Flood Escape 2](https://www.roblox.com/games/738339342/Flood-Escape-2) on Godot may not need the code from the `jumpvalley-app` repository, and instead, may choose to integrate only the Jumpvalley Level Player instead.
+Making Jumpvalley's Level Player be its own component makes it easier to integrate with other apps. For example, someone making a spinoff of [Flood Escape 2](https://www.roblox.com/games/738339342/Flood-Escape-2) on Godot may not need the code from the `jumpvalley-app` repository, and instead, may choose to integrate only the Jumpvalley Core API and Jumpvalley Level Player instead.
 
 ### Handling releases
 
