@@ -7,12 +7,12 @@ This document describes the approach that can be used to split Jumpvalley's code
 Jumpvalley's code, from highest level to lowest level, should be split into multiple repositories like this:
 
 - One repository for the Jumpvalley App
-    - Name: jumpvalley-app
+    - Name: `jumpvalley-app`
     - This is the highest level component.
 - One repository for the Jumpvalley Level Player
-    - Name: jumpvalley-level-player
+    - Name: `jumpvalley-level-player`
 - One repository for the Jumpvalley Core API
-    - Name: jumpvalley
+    - Name: `jumpvalley`
     - This is the lowest level component.
 
 ### Jumpvalley Core API
@@ -25,14 +25,30 @@ Of all components in Jumpvalley's entire codebase, Jumpvalley's core API should 
 
 ### The Jumpvalley Level Player
 
-The Jumpvalley Level Player is responsible for playing levels on the user's computer. This includes providing a user interface for a user to interact with a level such as controls and GUIs. The Jumpvalley Level Player builds on top of Jumpvalley's core API.
+The Jumpvalley Level Player is responsible for playing levels on the user's computer. This includes providing a user interface for a user to interact with a level such as controls and GUIs. The Jumpvalley Level Player should utilize Jumpvalley's core API.
+
+The repository for this component should be named `jumpvalley-level-player`.
 
 #### The Jumpvalley Level Player as its own component
 
 Making Jumpvalley's Level Player be its own component makes it easier to integrate with other apps. For example, someone making a spinoff of [Flood Escape 2](https://www.roblox.com/games/738339342/Flood-Escape-2) on Godot may not need the code from the `jumpvalley-app` repository, and instead, may choose to integrate only the Jumpvalley Core API and Jumpvalley Level Player instead.
+
+### The Jumpvalley app-specific code
+
+The "Jumpvalley App" component contains the code that's intended to be specific to the Jumpvalley application. Its name should be `jumpvalley-app`.
+
+Quirks specific to the app (such as a menu that's designed and coded a specific way) should go in this repository. While the code for such quirks could be used in other apps, significant modifications may need to be made for things to look different to the end user.
+
+Code in `jumpvalley-app` should utilize Jumpvalley's core API and the Jumpvalley Level Player.
 
 ### Handling releases
 
 Every release of Jumpvalley up to v0.5.0 has included changes to the core API. For this reason:
 - The releases on the Jumpvalley Core API repository can stay
 - Versioning of the Jumpvalley Core API will continue from v0.5.0 after splitting
+
+### Testing changes to the Core API using higher level components
+
+In certain situations, it may be convienient to test changes to Jumpvalley's core API using the Jumpvalley Level Player or the Jumpvalley app-specific code. In this case, you'll probably need to have local versions of the Core API and whatever components depend on it.
+
+You could have the repositories for such components be in the same folder, like what [Osu](https://github.com/ppy/osu/tree/master) does.
