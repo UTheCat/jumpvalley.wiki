@@ -125,4 +125,4 @@ In other words, if it's visually clear that the move direction is:
 - facing the ladder collision normal, we climb up
 - facing away from the ladder collision normal, we climb down.
 
-**Note:** Apparently, the algorithm described above for determining $\theta_{3}$ doesn't really work too well if one angle is in the 1st or 4th quadrant and the other angle is in the 2nd or 3rd quadrant. Luckily, Godot's Vector3 class has a `SignedAngleTo` method, making the calculation of $\theta_{3}$ easier for us. You just have to make sure that you rotate the ladder collision normal about the Y-axis by $\frac{\pi}{2}$ radians (180 degrees).
+**Note:** Apparently, the algorithm described above for determining $\theta_{3}$ doesn't really work too well if one angle is in the 1st or 4th quadrant and the other angle is in the 2nd or 3rd quadrant. Luckily, Godot's Vector3 class has a `SignedAngleTo` method, making the calculation of $\theta_{3}$ easier for us. You just have to make sure that you rotate the ladder collision normal about the Y-axis by $\pi$ radians (180 degrees).
