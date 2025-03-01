@@ -4,7 +4,7 @@ This document describes the approach that can be used to split Jumpvalley's code
 
 ### Status as of 2025 Feb 28
 
-This is currently on hold because .NET version 8 and higher enforces signature verification of [NuGet](https://nuget.org) packages by default. While signature verification helps with verifying the authenticity of downloaded NuGet packages, the mechanism for doing this requires that the NuGet packages be signed with an X.509 certificate issued by a public certificate authority. I planned to implement the stuff listed in the sections below using packages uploaded to NuGet, but because the aforementioned certificates aren't cheap, this isn't something that's viable at the moment. Sorry y'all.
+This is currently on hold because .NET version 8 and higher enforces signature verification of [NuGet](https://nuget.org) packages by default. While signature verification helps with verifying the authenticity of downloaded NuGet packages, the mechanism for doing this requires that the NuGet packages be signed with an X.509 certificate issued by a public certificate authority. I planned to implement the stuff listed in the sections below using packages uploaded to NuGet, but because the [certificate authorities trusted by default](https://learn.microsoft.com/en-us/security/trusted-root/participants-list) charge a hefty price for X.509 certificates, this isn't something that's viable at the moment. Sorry y'all.
 
 ## How Jumpvalley's code should be split
 
