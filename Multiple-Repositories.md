@@ -27,11 +27,15 @@ For historical reasons, its repository name should be `jumpvalley`, not `jumpval
 
 Of all components in Jumpvalley's entire codebase, Jumpvalley's core API should have the most backward-compatiblity.
 
+Classes in Jumpvalley's Core API will be in the ```Jumpvalley.Core.*``` namespaces.
+
 ### The Jumpvalley Level Player
 
 The Jumpvalley Level Player is responsible for playing levels on the user's computer. This includes providing a user interface for a user to interact with a level such as controls and GUIs. The Jumpvalley Level Player should utilize Jumpvalley's core API.
 
 The repository for this component should be named `jumpvalley-level-player`.
+
+Classes for Jumpvalley's level player will be in the ```Jumpvalley.LevelPlayer.*``` namespaces.
 
 #### The Jumpvalley Level Player as its own component
 
@@ -44,6 +48,8 @@ The "Jumpvalley App" component contains the code that's intended to be specific 
 Quirks specific to the app (such as a menu that's designed and coded a specific way) should go in this repository. While the code for such quirks could be used in other apps, significant modifications may need to be made for things to look different to the end user.
 
 Code in `jumpvalley-app` should utilize Jumpvalley's core API and the Jumpvalley Level Player.
+
+Classes intended specifically for the Jumpvalley app will be in the ```Jumpvalley.App.*``` namespaces.
 
 ### Handling releases
 
