@@ -62,3 +62,8 @@ Every release of Jumpvalley up to v0.5.0 has included changes to the core API. F
 In certain situations, it may be convienient to test changes to Jumpvalley's core API using the Jumpvalley Level Player or the Jumpvalley app-specific code. In this case, you'll probably need to have local versions of the Core API and whatever components depend on it.
 
 You could have the repositories for such components be in the same folder, like what [Osu](https://github.com/ppy/osu/tree/master) does.
+
+### Example approach
+
+- `jumpvalley-app` and `jumpvalley-level-player` add `jumpvalley` (the core API) as a dependency
+- `jumpvalley-level-player` exposes a bunch of start-up parameters. These are analogous to program arguments. `jumpvalley-app` can use this to start `jumpvalley-level-player` in multiple different ways.
