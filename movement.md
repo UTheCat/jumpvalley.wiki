@@ -25,18 +25,22 @@ Subclasses can then build on top of the base class to cater towards a specific t
 
 *This is not finalized at the moment.*
 
-First and foremost, it's useful to know some default properties of the player's character in Jumpvalley. These are somewhat arbitraily set, but they've been fine-tuned to make movement smooth for a 3D platformer.
+First and foremost, it's useful to know some properties of the player's character in Jumpvalley. These are somewhat arbitraily set, but they've been fine-tuned to make movement smooth for a 3D platformer.
 
-Here are some default properties of the player's character in Jumpvalley:
+Here are some "default" properties of the player's character in Jumpvalley:
 
 - **Mass:** 60 kg
-- **Height:** 2 m
-- **Width (left to right):** 1 m
-- **Depth (front to back):** 0.5 m
-- **Acceleration and deceleration (while on the ground):** 180 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
-- **Acceleration and deceleration (while in the air):** 90 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
+- **Height:** 2 m (*2.01 m* if including collision margin)
+- **Width (left to right):** 1 m (*1.01 m* if including collision margin)
+- **Depth (front to back):** 0.5 m (*0.51 m* if including collision margin)
+- **Acceleration and deceleration (while on the ground):** 300 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
+- **Acceleration and deceleration (while in the air):** 200 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
+- **Walk speed:** 10 m/s
+- **Initial upward velocity on jump:** 25 m/s
 
-Height, width, and depth as listed here are the dimensions of the character's collision hitbox, which is the main `CollisionShape3D` responsible for allowing the character to collide with things.
+Height, width, and depth as listed here are the dimensions of the character's collision hitbox, which is the main `CollisionShape3D` responsible for allowing the character to collide with things. The collision margin (mentioned above) isn't part of this `CollisionShape3D`; instead, the margin is defined in the `CharacterBody3D` containing this `CollisionShape3D`.
+
+Note that the "default" properties listed here are defined in [JumpvalleyPlayer.cs](https://github.com/UTheCat/jumpvalley/blob/main/src/app/JumpvalleyPlayer.cs). The code primarily responsible for handling character movement, [BaseMover.cs](https://github.com/UTheCat/jumpvalley/blob/main/src/core/Players/Movement/BaseMover.cs), lists the true defaults which are overriden by JumpvalleyPlayer.cs when the app starts.
 
 ## Calculating character movement within the Physics Process frame
 
