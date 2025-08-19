@@ -30,9 +30,9 @@ First and foremost, it's useful to know some properties of the player's characte
 Here are some "default" properties of the player's character in Jumpvalley:
 
 - **Mass:** 60 kg
-- **Height:** 2 m (*2.01 m* if including collision margin)
-- **Width (left to right):** 1 m (*1.01 m* if including collision margin)
-- **Depth (front to back):** 0.5 m (*0.51 m* if including collision margin)
+- **Height:** 2 m (*2.05 m* if including collision margin)
+- **Width (left to right):** 1 m (*1.05 m* if including collision margin)
+- **Depth (front to back):** 0.5 m (*0.55 m* if including collision margin)
 - **Acceleration and deceleration (while on the ground):** 300 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
 - **Acceleration and deceleration (while in the air):** 200 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
 - **Walk speed:** 10 m/s
