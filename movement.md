@@ -30,15 +30,17 @@ First and foremost, it's useful to know some properties of the player's characte
 Here are some "default" properties of the player's character in Jumpvalley:
 
 - **Mass:** 60 kg
-- **Height:** 2 m (*2.05 m* if including collision margin)
-- **Width (left to right):** 1 m (*1.05 m* if including collision margin)
-- **Depth (front to back):** 0.5 m (*0.55 m* if including collision margin)
+- **Height:** 2 m (*2.001 m* if including collision margin)
+- **Width (left to right):** 1 m (*1.001 m* if including collision margin)
+- **Depth (front to back):** 0.5 m (*0.501 m* if including collision margin)
 - **Acceleration and deceleration (while on the ground):** 300 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
 - **Acceleration and deceleration (while in the air):** 200 m/s<sup>2</sup> (this value doesn't apply to up and down velocity)
 - **Walk speed:** 10 m/s
 - **Initial upward velocity on jump:** 25 m/s
 
-Height, width, and depth as listed here are the dimensions of the character's collision hitbox, which is the main `CollisionShape3D` responsible for allowing the character to collide with things. The collision margin (mentioned above) isn't part of this `CollisionShape3D`; instead, the margin is defined in the `CharacterBody3D` containing this `CollisionShape3D`.
+Height, width, and depth as listed here are the dimensions of the character's collision hitbox, which is the main `CollisionShape3D` responsible for allowing the character to collide with things.
+
+The collision margin (mentioned above) isn't part of this `CollisionShape3D`; instead, the margin is defined in the `CharacterBody3D` containing this `CollisionShape3D` as the `CharacterBody3D`'s safe-collision margin. To maintain character physics precision, the size of the collision margin is set to the smallest value allowed by Godot, 0.001 meters.
 
 Note that the "default" properties listed here are defined in [JumpvalleyPlayer.cs](https://github.com/UTheCat/jumpvalley/blob/main/src/app/JumpvalleyPlayer.cs). The code primarily responsible for handling character movement, [BaseMover.cs](https://github.com/UTheCat/jumpvalley/blob/main/src/core/Players/Movement/BaseMover.cs), lists the true defaults which are overriden by JumpvalleyPlayer.cs when the app starts.
 
