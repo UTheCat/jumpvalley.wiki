@@ -40,7 +40,7 @@ Here are some "default" properties of the player's character in Jumpvalley:
 
 Height, width, and depth as listed here are the dimensions of the character's collision hitbox, which is the main `CollisionShape3D` responsible for allowing the character to collide with things.
 
-The collision margin (mentioned above) isn't part of this `CollisionShape3D`; instead, the margin is defined in the `CharacterBody3D` containing this `CollisionShape3D` as the `CharacterBody3D`'s safe-collision margin. To maintain character physics precision, the size of the collision margin is set to the smallest value allowed by Godot, 0.001 meters.
+The collision margin (mentioned above) isn't part of this `CollisionShape3D`; instead, the margin is defined in the `CharacterBody3D` containing this `CollisionShape3D` as the `CharacterBody3D`'s safe-collision margin. To maintain character physics precision, the size of the safe-collision margin is set to the smallest value allowed by Godot, 0.001 meters.
 
 Note that the "default" properties listed here are defined in [JumpvalleyPlayer.cs](https://github.com/UTheCat/jumpvalley/blob/main/src/app/JumpvalleyPlayer.cs). The code primarily responsible for handling character movement, [BaseMover.cs](https://github.com/UTheCat/jumpvalley/blob/main/src/core/Players/Movement/BaseMover.cs), lists the true defaults which are overriden by JumpvalleyPlayer.cs when the app starts.
 
