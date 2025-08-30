@@ -1,30 +1,32 @@
 # The Player's Camera
 
-Just like in Juke's Towers of Hell and most other Roblox games, the player's camera should be able to be controlled in three modes:
+In Jumpvalley, the player's camera can be controlled in 3 modes:
 
 - First person
-- Third person without Shift-Lock
-- Third person with Shift-Lock
+- Third person without Fast-Turn
+- Third person with Fast-Turn
 
-Here's a rough outline of how this would be implemented.
+Here's a rough outline of how this is implemented.
 
-## Shift-Lock
+## Fast-Turn
 
-Shift-Lock, also known as Camera-Lock or Mouse-Lock, is a type of third-person camera that makes the player's character always face in the direction that the camera is facing. If the player is playing with a trackpad or mouse, their cursor gets locked at the center of their screen while Shift-Lock is enabled.
+Fast-Turn is a character rotation mode that makes the character always face in the direction that the camera is facing. If the player is playing with a trackpad or mouse, their cursor gets locked at the center of their screen while Fast-Turn is enabled.
 
 In Jumpvalley, this is toggled by pressing Left-Shift on a keyboard. If Jumpvalley ends up supporting mobile, there will be a button on the user's screen for this on mobile devices too.
 
+Fast-Turn is similar to the character rotation mode from [Flood Escape 2](https://www.roblox.com/games/738339342/Flood-Escape-2) known as "Shift-Lock". The difference is that is that unlike in Flood Escape 2, Jumpvalley's Fast-Turn has no camera offset to the right (by default).
+
 ## First person
 
-When the camera is in first person, the camera is positioned at the center of the character's head. Just like when Shift-Lock is enabled, the character will always be facing in the same direction the camera is facing when the camera is in first person.
+When the camera is in first person, the camera is positioned at the center of the character's head. Just like when Fast-Turn is enabled, the character will always be facing in the same direction the camera is facing when the camera is in first person.
 
-## Third person without Shift-Lock
+## Third person without Fast-Turn
 
 In third person, the camera is still going to be focused on the camera's head. However, the camera is going to be a certain distance away from the head and can be panned to look at the head from different directions.
 
-## Third person with Shift-Lock
+## Third person with Fast-Turn
 
-This mode of the camera is the same as third-person without Shift-Lock, except with Shift-Lock enabled. In Juke's Towers of Hell, the camera is shifted a certain distance to the right whenever Shift-Lock is enabled, and there may be an option to toggle this positional shift in Jumpvalley.
+This mode of the camera is the same as third-person without Fast-Turn, except with Fast-Turn enabled. There is no difference in the positioning of the camera, but the player will still be facing whatever direction the camera is facing in this mode.
 
 ## Calculating Rotation and Position
 
@@ -40,4 +42,3 @@ Third person is achieved by:
 2. Offsetting the Z-coordinate of a point within the rotated 3D plane (in this case, the point is the camera's position)
 
 The yaw, pitch, and roll of the camera should remain unchanged after these two steps. Additionally, you would then have the position of the camera in world space.
-
