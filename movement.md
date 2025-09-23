@@ -140,4 +140,6 @@ In other words, if it's visually clear that the move direction is:
 
 ## Found issues with character movement?
 
-I'm not a physics major, so if anything is off with character movement in Jumpvalley, feel free to [post an issue on the Jumpvalley repository](https://github.com/UTheCat/jumpvalley/issues/new). Please note that Jumpvalley physics aren't really intended to be super realistic.
+Please note that Jumpvalley physics aren't really intended to be super realistic.
+
+However, if you still find outstanding issues with character movement in Jumpvalley, feel free to [post an issue on the Jumpvalley repository](https://github.com/UTheCat/jumpvalley/issues/new).
