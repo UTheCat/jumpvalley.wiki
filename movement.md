@@ -1,25 +1,30 @@
 # Character Movement
 
-This is a breakdown of how character movement works (or should work) in Jumpvalley.
+This is a breakdown of how character movement works in Jumpvalley.
 
-I'm not a physics major, so if anything is off here, feel free to [post an issue on the Jumpvalley repository](https://github.com/UTheCat/jumpvalley/issues/new). Please note that Jumpvalley physics aren't really intended to be super realistic.
+By default, character movement in Jumpvalley is similar to character movement in [Flood Escape 2](https://www.roblox.com/games/738339342/LUMINANCE-Flood-Escape-2). This was done to make character movement be smooth and controllable with precision.
 
-Because Jumpvalley is essentially a Juke's Towers of Hell and Flood Escape 2 combo, lots of movement logic borrows from Roblox's handling of character movement.
+Jumpvalley's default movement scheme is mainly handled by [BaseMover.cs](https://github.com/UTheCat/jumpvalley/blob/main/src/core/Players/Movement/BaseMover.cs) (to be specific, the `BaseMover` class found within the script). `BaseMover` contains numerous properties that can be adjusted to customize the in-game/in-app character movement. This includes (but is not limited to):
 
-Thus, the character movement code in Jumpvalley contains a few similarities to Roblox's PlayerModule. Though, it's important to note that Jumpvalley's movement code is still structured quite differently from Roblox's PlayerModule.
+### Directional scalars of movement
 
-Similar to how Roblox does it, there's a base class that's responsible for controlling a character. Some of its components include:
+There are two "directional" scalars used by `BaseMover`:
 
-- Directional scalars of movement, including:
-	- Forward (Backward if this number is negative)
-	- Right (Left if this number is negative)
+- Forward "value" (If greater than 0, character should move forward. If less than 0, character should move backward.)
+- Right "value" (If greater than 0, character should move to the right. If less than 0, character should move to the left.)
 
-- Climbing
-- Jumping (making a character jump in Godot can be achieved by applying an initial upward velocity).
-- Gravity
-- Character speed
+Combination of these two values gives you all the possible directions that the player can move parallel to the XZ plane in Godot.
 
-Subclasses can then build on top of the base class to cater towards a specific type of controller hardware, (keyboard & mouse, touchscreen, controller, etc.).
+### Other common properties that can be specified for an instance of `BaseMover`
+
+- Climbing (BaseMover considers a character to either be climbing or not climbing)
+- Jumping (making a character jump in Godot can be achieved by applying an initial upward velocity)
+- Gravity (that the character experiences)
+- Character speed (in meters per second)
+
+## Subclasses of `BaseMover`
+
+Subclasses can have themselves derive from `BaseMover` to fine-tune character movement even further.
 
 ## Character properties
 
@@ -132,3 +137,7 @@ In other words, if it's visually clear that the move direction is:
 - facing away from the ladder collision normal, we climb down.
 
 **Note:** Apparently, the algorithm described above for determining $\theta_{3}$ doesn't really work too well if one angle is in the 1st or 4th quadrant and the other angle is in the 2nd or 3rd quadrant. Luckily, Godot's Vector3 class has a `SignedAngleTo` method, making the calculation of $\theta_{3}$ easier for us. You just have to make sure that you rotate the ladder collision normal about the Y-axis by $\pi$ radians (180 degrees).
+
+## Found issues with character movement?
+
+I'm not a physics major, so if anything is off with character movement in Jumpvalley, feel free to [post an issue on the Jumpvalley repository](https://github.com/UTheCat/jumpvalley/issues/new). Please note that Jumpvalley physics aren't really intended to be super realistic.
